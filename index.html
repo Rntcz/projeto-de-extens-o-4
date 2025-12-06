@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Monitor de Energia</title>
+    <link rel="shortcut icon" href="./img/favicon.ico" type="image/x-icon">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <header>
+        <h1>Monitor de Consumo de Energia</h1>
+    </header>
+
+    <nav class="abas">
+        <button class="aba-btn" onclick="abrirAba('apresentacao', event)">Apresentação</button>
+        <button class="aba-btn" onclick="abrirAba('registro', event)">Registro</button>
+        <button class="aba-btn" onclick="abrirAba('grarel', event)">Relatórios</button>
+        <button class="aba-btn" onclick="abrirAba('dicas', event)">Dicas</button>
+    </nav>
+
+    <main>
+        <section id="apresentacao" class="conteudo-aba">
+            <h2>Bem-vindo ao Monitor de Energia</h2>
+            <p>Este projeto de extensão tem como objetivo conscientizar e auxiliar residências e pequenos escritórios a monitorarem seu consumo de energia elétrica.</p>
+            <p><strong>Propostas do projeto:</strong></p>
+            <ul>
+                <li>Permitir o registro diário do consumo de energia.</li>
+                <li>Exibir gráficos e relatórios para acompanhamento do consumo.</li>
+                <li>Alertar sobre consumos elevados para evitar desperdícios.</li>
+                <li>Fornecer dicas práticas para economizar energia.</li>
+            </ul>
+        </section>
+
+        <section id="registro" class="conteudo-aba">
+            <h2>Registrar Consumo Diário (kWh)</h2>
+            <label for="consumo">Consumo (kWh):</label>
+            <input type="number" id="consumo" placeholder="Digite o consumo" min="0" step="0.01" required>
+            <label for="dataConsumo">Data:</label>
+            <input type="date" id="dataConsumo" required>
+            <button onclick="adicionarConsumo()">Adicionar</button>
+        </section>
+
+        <section id="grarel" class="conteudo-aba">
+            <div class="colunas-flex">
+                <div class="coluna">
+                    <h2>Consumo Mensal</h2>
+                    <label for="mesFiltro">Filtrar por mês:</label>
+                    <input type="month" id="mesFiltro" onchange="filtrarMes()">
+                    <div id="mesSelecionado" class="mes-box">Nenhum mês selecionado</div>
+                    <canvas id="graficoConsumo"></canvas>
+                </div>
+
+                <div class="coluna">
+                    <h2>Relatório Mensal</h2>
+                    <div id="relatorioInfo">
+                        <p>Nenhum consumo registrado ainda.</p>
+                    </div>
+
+                    <div id="alertas">
+                        <p style="font-size:1.3rem; font-weight:bold;">⚡ $</p>
+                        <p>O cálculo é feito com base na CPFL:</p>
+                        <ul id="alertaLista">
+                            <li>Verde: R$ 0,00</li>
+                            <li>Amarela: R$ 0,00</li>
+                            <li>Vermelha 1: R$ 0,00</li>
+                            <li>Vermelha 2: R$ 0,00</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="dicas" class="conteudo-aba">
+            <h2>Dicas de Economia de Energia</h2>
+            <ul>
+                <li>Desligue aparelhos em standby.</li>
+                <li>Use lâmpadas LED.</li>
+                <li>Evite abrir a geladeira várias vezes.</li>
+                <li>Prefira eletrodomésticos eficientes.</li>
+            </ul>
+        </section>
+    </main>
+
+    <footer>
+        <p>© 2025 Projeto de Consumo e produção sustentáveis | Desenvolvido por: <strong>Renato</strong></p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
